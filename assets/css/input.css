@@ -400,6 +400,11 @@ body {
     transform: none;
 }
 
+html,
+body {
+    overflow-x: hidden;
+}
+
 /* ---------- ورودی OTP ---------- */
 .otp-box {
     width: 3.2rem;

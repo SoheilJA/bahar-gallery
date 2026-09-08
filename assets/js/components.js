@@ -71,9 +71,8 @@ const Components = {
   logo() {
     return `<a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="گالری پرده بهار">
       <span class="w-10 h-10 rounded-lg bg-forest-900 text-gold-500 flex items-center justify-center" aria-hidden="true">${icon('ruler2', 'w-6 h-6')}</span>
-      <span class="leading-tight">
+      <span class="block leading-tight">
         <span class="block text-lg font-extrabold text-forest-900">گالری پرده بهار</span>
-        <span class="block text-[.62rem] tracking-[.35em] text-gold-600">BAHAR CURTAIN GALLERY</span>
       </span>
     </a>`;
   },
@@ -103,49 +102,48 @@ const Components = {
     return `
     <header class="sticky top-0 z-50 bg-cream-100/95 backdrop-blur border-b border-cream-200">
       <div class="border-b border-cream-200/80">
-        <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between text-[.7rem] text-forest-700/80">
-          <p>ارسال رایگان برای سفارش‌های بالای ۵٬۰۰۰٬۰۰۰ تومان</p>
-          <a href="tel:02122334455" class="flex items-center gap-1.5 hover:text-gold-600 transition-colors"><span data-icon="phone" data-icon-cls="w-3.5 h-3.5"></span>۰۲۱-۲۲۳۳۴۴۵۵</a>
+        <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between text-[.7rem] text-forest-700/70">
+          <span class="hidden sm:inline-flex items-center gap-1.5"><span data-icon="shield" data-icon-cls="w-3.5 h-3.5 text-gold-600"></span>خرید مطمئن با ضمانت کیفیت</span>
+          <a href="tel:02122334455" class="mr-auto flex items-center gap-1.5 hover:text-gold-600 transition-colors"><span data-icon="phone" data-icon-cls="w-3.5 h-3.5"></span>۰۲۱-۲۲۳۳۴۴۵۵</a>
         </div>
       </div>
       <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="h-20 flex items-center justify-between gap-4">
-          ${Components.logo()}
-          <!-- جستجوی دسکتاپ -->
-          <div class="hidden md:block flex-1 max-w-md relative" dir="rtl">
-            <div class="flex items-center border border-cream-300 bg-white focus-within:border-gold-500 transition-colors">
-              <span class="pr-3.5 text-forest-700/50" data-icon="search" data-icon-cls="w-4.5 h-4.5 w-5 h-5"></span>
-              <input type="text" data-search placeholder="جستجو در بیش از ۲۴ مدل پرده…" autocomplete="off"
-                class="w-full bg-transparent py-2.5 pr-2.5 pl-3 text-sm placeholder:text-forest-700/40 focus:outline-none">
+        <div class="h-[5.5rem] flex items-center gap-0 sm:gap-6 lg:gap-10">
+          <div class="shrink-0">${Components.logo()}</div>
+          <div class="hidden md:block flex-1 max-w-2xl relative" dir="rtl">
+            <div class="flex items-center h-11 border border-cream-300 bg-white/80 focus-within:border-gold-500 focus-within:shadow-[0_0_0_3px_rgba(179,144,85,.1)] transition-all">
+              <span class="pr-4 text-forest-700/50" data-icon="search" data-icon-cls="w-5 h-5"></span>
+              <input type="text" data-search placeholder="جست‌وجو در محصولات و دسته‌بندی‌ها" autocomplete="off"
+                class="w-full bg-transparent py-2.5 pr-3 pl-4 text-sm placeholder:text-forest-700/40 focus:outline-none">
             </div>
             <div data-search-results class="hidden absolute top-full inset-x-0 mt-2 bg-white border border-cream-200 shadow-soft z-40 max-h-96 overflow-y-auto no-scrollbar"></div>
           </div>
-          <div class="flex items-center gap-1 sm:gap-2">
-            <button class="md:hidden p-2.5 text-forest-800 hover:text-gold-600" data-open="search" aria-label="جستجو">${icon('search', 'w-6 h-6')}</button>
-            <div class="relative" data-user-menu>
-              <button class="p-2.5 text-forest-800 hover:text-gold-600 transition-colors" aria-label="حساب کاربری">${icon('user', 'w-6 h-6')}</button>
-              <div class="hidden absolute top-full left-0 mt-1 w-52 bg-white border border-cream-200 shadow-soft py-2 text-sm" data-user-dropdown>
+          <div class="mr-auto flex items-center gap-1 sm:gap-2">
+            <button class="md:hidden p-2 text-forest-800 hover:text-gold-600" data-open="search" aria-label="جست‌وجو">${icon('search', 'w-6 h-6')}</button>
+            <div class="hidden md:block relative" data-user-menu>
+              <button class="group flex items-center gap-2 p-2 text-forest-800 hover:text-gold-600 transition-colors" aria-label="حساب کاربری">
+                ${icon('user', 'w-5 h-5')}
+                <span class="hidden lg:inline text-xs font-semibold">حساب کاربری</span>
+              </button>
+              <div class="hidden absolute top-full left-0 mt-3 w-52 bg-white border border-cream-200 shadow-soft py-2 text-sm" data-user-dropdown>
                 <a href="dashboard.html" class="flex items-center gap-2.5 px-4 py-2.5 hover:bg-cream-100"><span data-icon="user" data-icon-cls="w-4 h-4"></span>پیشخوان کاربری</a>
                 <a href="login.html" class="flex items-center gap-2.5 px-4 py-2.5 hover:bg-cream-100"><span data-icon="chevL" data-icon-cls="w-4 h-4"></span>ورود / ثبت‌نام</a>
                 <a href="dashboard.html" class="flex items-center gap-2.5 px-4 py-2.5 hover:bg-cream-100"><span data-icon="pkg" data-icon-cls="w-4 h-4"></span>پیگیری سفارش</a>
               </div>
             </div>
-            <button class="relative p-2.5 text-forest-800 hover:text-gold-600 transition-colors" data-open="cart" aria-label="سبد خرید">
-              ${icon('bag', 'w-6 h-6')}
-              <span data-cart-badge class="hidden absolute top-0.5 left-0.5 min-w-[1.15rem] h-[1.15rem] px-1 rounded-full bg-gold-500 text-white text-[.65rem] leading-[1.15rem] font-bold tabular">۰</span>
+            <button class="hidden md:flex relative items-center gap-2 p-2 text-forest-800 hover:text-gold-600 transition-colors" data-open="cart" aria-label="سبد خرید">
+              ${icon('bag', 'w-5 h-5')}
+              <span class="hidden lg:inline text-xs font-semibold">سبد خرید</span>
+              <span data-cart-badge class="hidden absolute top-0 left-0 min-w-[1.15rem] h-[1.15rem] px-1 rounded-full bg-gold-500 text-white text-[.65rem] leading-[1.15rem] font-bold tabular">۰</span>
             </button>
-            <button class="lg:hidden p-2.5 text-forest-800" data-open="menu" aria-label="منو">${icon('menu', 'w-6 h-6')}</button>
+            <button class="lg:hidden p-2 text-forest-800" data-open="menu" aria-label="منو">${icon('menu', 'w-6 h-6')}</button>
           </div>
         </div>
       </div>
-      <!-- ناوبری دسکتاپ + مگامنو -->
       <nav class="hidden lg:block border-t border-cream-200/70 relative">
-        <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-8 h-12 text-sm font-semibold">
+        <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center gap-10 h-12 text-sm font-semibold">
           ${navLinks.map(l => `
-            <a href="${l.href}" ${l.mega ? 'data-mega-trigger' : ''} class="relative py-1 text-forest-800 hover:text-gold-600 transition-colors link-underline">${l.title}</a>`).join('')}
-          <a href="product.html?id=13" class="mr-auto flex items-center gap-2 text-gold-600">
-            <span data-icon="sparkle" data-icon-cls="w-4 h-4"></span>مجموعه‌ی پرده‌های برقی هوشمند
-          </a>
+            <a href="${l.href}" ${l.mega ? 'data-mega-trigger' : ''} class="relative py-1 text-forest-800 hover:text-gold-600 transition-colors link-underline">${l.title}${l.mega ? ` <span data-icon="chevD" data-icon-cls="w-3.5 h-3.5 inline-block align-middle mr-1"></span>` : ''}</a>`).join('')}
         </div>
         ${Components.megaPanel()}
       </nav>
@@ -187,12 +185,12 @@ const Components = {
           </div>
         </div>
         <div class="border-t border-cream-100/10 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div class="flex items-center gap-4">
+          <div class="flex flex-col sm:flex-row items-center gap-4 max-w-full">
             <!-- نماد اعتماد (پلیس‌فایل جایگزین شود) -->
             <div class="w-16 h-16 border border-cream-100/20 flex flex-col items-center justify-center text-cream-100/50 text-[.55rem] leading-tight">
               <span data-icon="shield" data-icon-cls="w-6 h-6 mb-1"></span>نماد اعتماد<br>الکترونیکی
             </div>
-            <div class="flex gap-2">
+            <div class="flex flex-wrap justify-center gap-2 max-w-full">
               ${['زرین‌پال', 'سامان', 'ملت', 'پارسیان'].map(b => `<span class="w-[4.7rem] h-8 border border-cream-100/15 flex items-center justify-center text-[.6rem] text-cream-100/50">${b}</span>`).join('')}
             </div>
           </div>
@@ -226,7 +224,7 @@ const Components = {
         </div>
       </div>`).join('');
     return `
-    <aside id="mobileMenu" class="drawer drawer-right fixed top-0 bottom-0 right-0 w-[19rem] max-w-[85vw] bg-white z-[80] flex flex-col" dir="rtl" aria-label="منو">
+    <aside id="mobileMenu" class="drawer drawer-right fixed top-0 bottom-0 right-0 w-[19rem] max-w-[calc(100vw-2rem)] bg-white z-[80] flex flex-col" dir="rtl" aria-label="منو">
       <div class="flex items-center justify-between px-5 py-4 border-b border-cream-200">
         <div class="[&_svg]:!w-9 [&_svg]:!h-9">${Components.logo()}</div>
         <button data-close class="p-2 text-forest-700 hover:text-gold-600" aria-label="بستن">${icon('x', 'w-5 h-5')}</button>
