@@ -137,7 +137,7 @@ const App = {
             Cart.init();
             Cart.onChange(() => Cart.renderDrawer());
             UI.observeReveals();
-            if (window.Components.breadcrumb && document.querySelector('[data-breadcrumb]')) {
+            if (typeof Components !== 'undefined' && Components.breadcrumb && document.querySelector('[data-breadcrumb]')) {
                 const el = document.querySelector('[data-breadcrumb]');
                 el.innerHTML = Components.breadcrumb(JSON.parse(el.dataset.breadcrumb));
                 Components.fillIcons(el);
