@@ -8,7 +8,7 @@
 
 ## سازنده
 
-ساخته و نگهداری‌شده توسط [Soheil Jafari](https://github.com/soheilja).
+ساخته و نگهداری‌شده توسط [Soheil Jalal Ahmadi](https://github.com/soheilja).
 
 ## معرفی پروژه
 
