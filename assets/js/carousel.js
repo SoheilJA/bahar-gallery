@@ -13,6 +13,9 @@ const Carousels = {
             const prev = c.querySelector('[data-carousel-prev]');
             const next = c.querySelector('[data-carousel-next]');
             if (!track || !prev || !next) return;
+            if (!prev.innerHTML.trim()) prev.innerHTML = icon('chevR', 'w-5 h-5');
+            if (!next.innerHTML.trim()) next.innerHTML = icon('chevL', 'w-5 h-5');
+            if (window.lucide) window.lucide.createIcons({ root: c });
             const step = () => Math.max(track.clientWidth * 0.85, 260);
             /* در RTL محتوای «بعدی» سمت چپ است؛ اسکرول با مقادیر منفی جلو می‌رود */
             const rtl = getComputedStyle(track).direction === 'rtl';

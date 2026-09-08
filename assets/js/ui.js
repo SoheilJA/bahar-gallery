@@ -143,6 +143,7 @@ const App = {
                 Components.fillIcons(el);
             }
             if (page && page.init) page.init();
+            if (window.lucide) window.lucide.createIcons();
         });
     },
 };
