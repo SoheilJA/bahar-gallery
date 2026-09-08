@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>مقاله | مجله‌ی بهار</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
-  <script src="assets/js/tailwind.config.js"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="assets/css/custom.css">
+  <link rel="stylesheet" href="assets/css/output.css">
 </head>
+
 <body class="bg-cream-100 font-sans text-forest-900 antialiased pb-14 md:pb-0">
   <div data-component="header"></div>
 
@@ -24,9 +24,12 @@
       <article>
         <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-forest-700/60">
           <span class="badge !text-xs" id="postCat"></span>
-          <span class="flex items-center gap-1.5"><span data-icon="calendar" data-icon-cls="w-4 h-4 text-gold-600"></span><span id="postDate"></span></span>
-          <span class="flex items-center gap-1.5"><span data-icon="clock" data-icon-cls="w-4 h-4 text-gold-600"></span><span id="postMins"></span></span>
-          <span class="flex items-center gap-1.5"><span data-icon="user" data-icon-cls="w-4 h-4 text-gold-600"></span>تحریریه‌ی بهار</span>
+          <span class="flex items-center gap-1.5"><span data-icon="calendar"
+              data-icon-cls="w-4 h-4 text-gold-600"></span><span id="postDate"></span></span>
+          <span class="flex items-center gap-1.5"><span data-icon="clock"
+              data-icon-cls="w-4 h-4 text-gold-600"></span><span id="postMins"></span></span>
+          <span class="flex items-center gap-1.5"><span data-icon="user"
+              data-icon-cls="w-4 h-4 text-gold-600"></span>تحریریه‌ی بهار</span>
         </div>
         <h1 id="postTitle" class="text-2xl sm:text-4xl font-extrabold leading-[1.6] mt-5"></h1>
         <img id="postImg" src="" alt="" class="w-full aspect-[16/8] object-cover mt-8">
@@ -36,9 +39,15 @@
         <div class="flex flex-wrap items-center gap-4 border-y border-cream-300 py-6 mt-12">
           <span class="text-sm font-bold">اشتراک‌گذاری مقاله:</span>
           <div class="flex gap-2.5">
-            <a href="#" aria-label="تلگرام" class="w-10 h-10 border border-cream-300 flex items-center justify-center hover:border-gold-500 hover:text-gold-600 transition-colors"><span data-icon="telegram" data-icon-cls="w-4.5 h-4.5 w-5 h-5"></span></a>
-            <a href="#" aria-label="واتس‌اپ" class="w-10 h-10 border border-cream-300 flex items-center justify-center hover:border-gold-500 hover:text-gold-600 transition-colors"><span data-icon="whatsapp" data-icon-cls="w-5 h-5"></span></a>
-            <a href="#" aria-label="اینستاگرام" class="w-10 h-10 border border-cream-300 flex items-center justify-center hover:border-gold-500 hover:text-gold-600 transition-colors"><span data-icon="insta" data-icon-cls="w-5 h-5"></span></a>
+            <a href="#" aria-label="تلگرام"
+              class="w-10 h-10 border border-cream-300 flex items-center justify-center hover:border-gold-500 hover:text-gold-600 transition-colors"><span
+                data-icon="telegram" data-icon-cls="w-4.5 h-4.5 w-5 h-5"></span></a>
+            <a href="#" aria-label="واتس‌اپ"
+              class="w-10 h-10 border border-cream-300 flex items-center justify-center hover:border-gold-500 hover:text-gold-600 transition-colors"><span
+                data-icon="whatsapp" data-icon-cls="w-5 h-5"></span></a>
+            <a href="#" aria-label="اینستاگرام"
+              class="w-10 h-10 border border-cream-300 flex items-center justify-center hover:border-gold-500 hover:text-gold-600 transition-colors"><span
+                data-icon="insta" data-icon-cls="w-5 h-5"></span></a>
           </div>
         </div>
       </article>
@@ -46,11 +55,13 @@
       <!-- ═══ سایدبار ═══ -->
       <aside class="space-y-8 lg:sticky lg:top-40 h-fit">
         <div class="bg-white border border-cream-200 p-6">
-          <h3 class="font-extrabold text-sm flex items-center gap-2.5 mb-5"><span class="w-4 h-px bg-gold-500"></span>دسته‌بندی‌ها</h3>
+          <h3 class="font-extrabold text-sm flex items-center gap-2.5 mb-5"><span
+              class="w-4 h-px bg-gold-500"></span>دسته‌بندی‌ها</h3>
           <ul class="space-y-3 text-sm" id="sbCats"></ul>
         </div>
         <div class="bg-white border border-cream-200 p-6">
-          <h3 class="font-extrabold text-sm flex items-center gap-2.5 mb-5"><span class="w-4 h-px bg-gold-500"></span>مقالات مرتبط</h3>
+          <h3 class="font-extrabold text-sm flex items-center gap-2.5 mb-5"><span
+              class="w-4 h-px bg-gold-500"></span>مقالات مرتبط</h3>
           <ul class="space-y-5" id="sbRelated"></ul>
         </div>
       </aside>
@@ -92,7 +103,7 @@
             <li><b>نگهداری را از امروز حساب کنید.</b> تور حریر زیباست ولی وسواس می‌خواهد؛ شیداسکرین کم‌طرفدارتر است اما سال‌ها بی‌دردسر می‌ماند.</li>
           </ol>
           <h2 class="text-xl font-extrabold !mt-10">جمع‌بندی</h2>
-          <p>${p.title.replace('؟','')} پاسخ ساده‌ای ندارد که بتوان در یک جمله داد؛ اما با کمی دانستن و یک مشاوره‌ی صادقانه، به نتیجه‌ای می‌رسید که سال‌ها از آن راضی خواهید بود. تیم مشاوره‌ی گالری بهار همه‌روزه آماده‌ی پاسخگویی است.</p>`;
+          <p>${p.title.replace('؟', '')} پاسخ ساده‌ای ندارد که بتوان در یک جمله داد؛ اما با کمی دانستن و یک مشاوره‌ی صادقانه، به نتیجه‌ای می‌رسید که سال‌ها از آن راضی خواهید بود. تیم مشاوره‌ی گالری بهار همه‌روزه آماده‌ی پاسخگویی است.</p>`;
         /* سایدبار: دسته‌ها + مرتبط‌ها */
         document.getElementById('sbCats').innerHTML = [...new Set(POSTS.map(x => x.cat))].map(c => `
           <li class="flex justify-between items-center"><a href="blog.html" class="hover:text-gold-600">${c}</a>
@@ -107,4 +118,5 @@
     });
   </script>
 </body>
+
 </html>

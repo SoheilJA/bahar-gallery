@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ثبت‌نام | گالری پرده بهار</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
-  <script src="assets/js/tailwind.config.js"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="assets/css/custom.css">
+  <link rel="stylesheet" href="assets/css/output.css">
+
 </head>
+
 <body class="bg-cream-100 font-sans text-forest-900 antialiased">
   <div data-component="header"></div>
 
@@ -18,40 +19,63 @@
       <div class="p-8 sm:p-12 lg:p-16 order-2 lg:order-1">
         <span class="eyebrow">به خانواده‌ی بهار بپیوندید</span>
         <h1 class="text-2xl sm:text-3xl font-extrabold">ساخت حساب کاربری</h1>
-        <p class="text-sm text-forest-700/60 mt-3 leading-7">۱۰٪ تخفیف اولین خرید + راهنمای PDF انتخاب پرده، هدیه‌ی خوش‌آمدگویی ما.</p>
+        <p class="text-sm text-forest-700/60 mt-3 leading-7">۱۰٪ تخفیف اولین خرید + راهنمای PDF انتخاب پرده، هدیه‌ی
+          خوش‌آمدگویی ما.</p>
 
         <form class="mt-9 space-y-5" novalidate data-validate>
           <div class="grid sm:grid-cols-2 gap-5">
-            <div><label class="block text-sm font-bold mb-2">نام</label><input data-req="نام" class="w-full border border-cream-300 px-4 py-3.5 text-sm focus:outline-none focus:border-gold-500"><p class="hidden text-xs text-red-700 mt-1.5" data-err></p></div>
-            <div><label class="block text-sm font-bold mb-2">نام خانوادگی</label><input data-req="نام خانوادگی" class="w-full border border-cream-300 px-4 py-3.5 text-sm focus:outline-none focus:border-gold-500"><p class="hidden text-xs text-red-700 mt-1.5" data-err></p></div>
+            <div><label class="block text-sm font-bold mb-2">نام</label><input data-req="نام"
+                class="w-full border border-cream-300 px-4 py-3.5 text-sm focus:outline-none focus:border-gold-500">
+              <p class="hidden text-xs text-red-700 mt-1.5" data-err></p>
+            </div>
+            <div><label class="block text-sm font-bold mb-2">نام خانوادگی</label><input data-req="نام خانوادگی"
+                class="w-full border border-cream-300 px-4 py-3.5 text-sm focus:outline-none focus:border-gold-500">
+              <p class="hidden text-xs text-red-700 mt-1.5" data-err></p>
+            </div>
           </div>
-          <div><label class="block text-sm font-bold mb-2">شماره‌ی موبایل</label><input type="tel" dir="ltr" placeholder="۰۹۱۲ ـ ـ ـ ـ ـ ـ ـ" data-req="شماره موبایل" data-phone class="w-full border border-cream-300 px-4 py-3.5 text-sm focus:outline-none focus:border-gold-500 text-left tabular tracking-widest"><p class="hidden text-xs text-red-700 mt-1.5" data-err></p></div>
+          <div><label class="block text-sm font-bold mb-2">شماره‌ی موبایل</label><input type="tel" dir="ltr"
+              placeholder="۰۹۱۲ ـ ـ ـ ـ ـ ـ ـ" data-req="شماره موبایل" data-phone
+              class="w-full border border-cream-300 px-4 py-3.5 text-sm focus:outline-none focus:border-gold-500 text-left tabular tracking-widest">
+            <p class="hidden text-xs text-red-700 mt-1.5" data-err></p>
+          </div>
           <div><label class="block text-sm font-bold mb-2">رمز عبور</label>
             <div class="relative">
-              <input id="regPwd" type="password" dir="ltr" placeholder="حداقل ۸ کاراکتر" data-req="رمز عبور" data-minlen="8" class="w-full border border-cream-300 px-4 py-3.5 pl-12 text-sm focus:outline-none focus:border-gold-500 text-left">
-              <button type="button" id="pwdEye" class="absolute left-3 top-1/2 -translate-y-1/2 p-1.5 text-forest-700/50 hover:text-gold-600" aria-label="نمایش رمز"><span data-icon="eye" data-icon-cls="w-5 h-5"></span></button>
+              <input id="regPwd" type="password" dir="ltr" placeholder="حداقل ۸ کاراکتر" data-req="رمز عبور"
+                data-minlen="8"
+                class="w-full border border-cream-300 px-4 py-3.5 pl-12 text-sm focus:outline-none focus:border-gold-500 text-left">
+              <button type="button" id="pwdEye"
+                class="absolute left-3 top-1/2 -translate-y-1/2 p-1.5 text-forest-700/50 hover:text-gold-600"
+                aria-label="نمایش رمز"><span data-icon="eye" data-icon-cls="w-5 h-5"></span></button>
             </div>
             <!-- نوار قدرت رمز -->
-            <div class="flex gap-1.5 mt-2.5" id="pwdBars"><span class="h-1 flex-1 bg-cream-300 rounded"></span><span class="h-1 flex-1 bg-cream-300 rounded"></span><span class="h-1 flex-1 bg-cream-300 rounded"></span></div>
+            <div class="flex gap-1.5 mt-2.5" id="pwdBars"><span class="h-1 flex-1 bg-cream-300 rounded"></span><span
+                class="h-1 flex-1 bg-cream-300 rounded"></span><span class="h-1 flex-1 bg-cream-300 rounded"></span>
+            </div>
             <p class="hidden text-xs text-red-700 mt-1.5" data-err></p>
           </div>
           <label class="flex items-start gap-3 text-xs text-forest-700/70 leading-6 cursor-pointer">
             <input type="checkbox" data-req-check class="accent-[#b39055] w-4 h-4 mt-0.5">
-            <span><a href="#" class="text-gold-600 font-bold">قوانین و مقررات</a> گالری پرده بهار را مطالعه کردم و می‌پذیرم.</span>
+            <span><a href="#" class="text-gold-600 font-bold">قوانین و مقررات</a> گالری پرده بهار را مطالعه کردم و
+              می‌پذیرم.</span>
           </label>
           <p class="hidden text-xs text-red-700" data-err></p>
-          <button type="submit" class="w-full py-4 bg-forest-900 text-cream-100 font-extrabold hover:bg-forest-800 transition-colors text-sm">ثبت‌نام و دریافت کد تخفیف</button>
+          <button type="submit"
+            class="w-full py-4 bg-forest-900 text-cream-100 font-extrabold hover:bg-forest-800 transition-colors text-sm">ثبت‌نام
+            و دریافت کد تخفیف</button>
         </form>
 
-        <p class="text-center text-xs text-forest-700/60 mt-8">قبلاً عضو شده‌اید؟ <a href="login.html" class="text-gold-600 font-bold link-underline">وارد شوید</a></p>
+        <p class="text-center text-xs text-forest-700/60 mt-8">قبلاً عضو شده‌اید؟ <a href="login.html"
+            class="text-gold-600 font-bold link-underline">وارد شوید</a></p>
       </div>
 
       <!-- ═══ پنل تصویری ═══ -->
       <div class="relative min-h-[18rem] lg:min-h-full order-1 lg:order-2 overflow-hidden">
-        <img src="https://picsum.photos/seed/bahar-auth2/900/1100" alt="" class="absolute inset-0 w-full h-full object-cover">
+        <img src="https://picsum.photos/seed/bahar-auth2/900/1100" alt=""
+          class="absolute inset-0 w-full h-full object-cover">
         <div class="absolute inset-0 bg-forest-950/70 flex flex-col justify-end p-8 sm:p-12">
           <p class="text-gold-400 text-5xl font-extrabold leading-none mb-4">٪۱۰</p>
-          <blockquote class="text-cream-100 text-xl sm:text-2xl font-extrabold leading-[1.7]">هدیه‌ی اولین خرید،<br>روی هر پرده‌ای که بچینید.</blockquote>
+          <blockquote class="text-cream-100 text-xl sm:text-2xl font-extrabold leading-[1.7]">هدیه‌ی اولین خرید،<br>روی
+            هر پرده‌ای که بچینید.</blockquote>
           <p class="text-cream-100/60 text-xs mt-5 leading-6">کد تخفیف بلافاصله بعد از ثبت‌نام پیامک می‌شود.</p>
         </div>
       </div>
@@ -72,4 +96,5 @@
   <script src="assets/js/auth.js"></script>
   <script>App.init(AuthPage);</script>
 </body>
+
 </html>
