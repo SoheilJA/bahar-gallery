@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>صفحه پیدا نشد | گالری پرده بهار</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    <script src="assets/js/tailwind.config.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+
+<body class="bg-cream-100 font-sans text-forest-900 antialiased">
+    <div data-component="header"></div>
+
+    <main class="max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
+        <!-- پرده‌ی نصفه‌جمع‌شده به‌عنوان گرافیک خطای ۴۰۴ -->
+        <svg viewBox="0 0 240 140" class="w-56 h-auto mx-auto" aria-hidden="true">
+            <path d="M20 10h200" stroke="#b39055" stroke-width="3" />
+            <path
+                d="M30 10c0 30 8 40 18 50M60 10c0 40 -10 60 -2 80M90 10c0 35 12 55 6 75M120 10c0 45 -14 65 -8 85M150 10c0 35 10 55 4 70M180 10c0 40 -8 60 0 80M210 10c0 30 -6 45 -14 55"
+                stroke="#0e2d23" stroke-width="6" fill="none" stroke-linecap="round" />
+        </svg>
+        <p class="text-[6rem] leading-none font-extrabold text-transparent select-none mt-6"
+            style="-webkit-text-stroke:1.5px var(--gold)">۴۰۴</p>
+        <h1 class="text-2xl sm:text-3xl font-extrabold mt-6">این پرده، این‌جا آویزان نشده!</h1>
+        <p class="text-forest-700/70 leading-8 mt-4 max-w-md mx-auto">صفحه‌ای که دنبالش بودید جابه‌جا شده یا هرگز وجود
+            نداشته. اما گالری هنوز سر جایش است؛ برگردید و از مجموعه‌ها دیدن کنید.</p>
+        <div class="flex flex-wrap justify-center gap-4 mt-10">
+            <a href="index.html"
+                class="px-8 py-4 bg-forest-900 text-cream-100 font-bold text-sm hover:bg-forest-800 transition-colors">بازگشت
+                به خانه</a>
+            <a href="shop.html"
+                class="px-8 py-4 border border-gold-500 text-gold-600 font-bold text-sm hover:bg-gold-50 transition-colors">مشاهده‌ی
+                فروشگاه</a>
+        </div>
+    </main>
+
+    <div data-component="footer"></div>
+    <div data-component="cart-drawer"></div>
+    <div data-component="mobile-menu"></div>
+    <div data-component="search-overlay"></div>
+    <div data-component="mobile-nav"></div>
+    <div id="overlay" class="overlay"></div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/components.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script>App.init();</script>
+</body>
+
+</html>

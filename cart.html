@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>سبد خرید | گالری پرده بهار</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    <script src="assets/js/tailwind.config.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+
+<body class="bg-cream-100 font-sans text-forest-900 antialiased pb-14 md:pb-0">
+    <div data-component="header"></div>
+
+    <main class="max-w-site mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <nav class="pt-8 flex items-center gap-2 text-xs text-forest-700/60">
+            <a href="index.html" class="hover:text-gold-600">خانه</a>
+            <span class="text-gold-500" data-icon="chevL" data-icon-cls="w-3 h-3"></span>
+            <span class="text-forest-900 font-semibold">سبد خرید</span>
+        </nav>
+        <div class="pt-6 pb-10">
+            <span class="eyebrow">گام نخست</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold">سبد خرید شما</h1>
+            <div class="ornament ornament--start"></div>
+        </div>
+
+        <!-- حالت خالی -->
+        <div id="cartEmpty" class="hidden text-center py-20 bg-white border border-cream-200">
+            <div
+                class="w-24 h-24 mx-auto rounded-full border-2 border-cream-300 flex items-center justify-center text-forest-700/30">
+                <span data-icon="bag" data-icon-cls="w-11 h-11"></span></div>
+            <p class="mt-7 font-extrabold text-lg">سبد خرید شما خالی است</p>
+            <p class="text-sm text-forest-700/60 mt-2 leading-7">گالری آماده‌ی پذیرایی از سلیقه‌ی شماست.</p>
+            <a href="shop.html"
+                class="inline-block mt-7 px-9 py-3.5 bg-forest-900 text-cream-100 font-bold text-sm hover:bg-forest-800 transition-colors">بازگشت
+                به فروشگاه</a>
+        </div>
+
+        <div id="cartFull" class="grid lg:grid-cols-[1fr_23rem] gap-10">
+            <!-- ═════ آیتم‌ها ═════ -->
+            <section>
+                <div
+                    class="hidden md:grid grid-cols-[1fr_9rem_10rem_3rem] gap-6 pb-4 border-b border-cream-300 text-xs font-bold text-forest-700/60">
+                    <span>محصول</span><span class="text-center">تعداد</span><span
+                        class="text-center">جمع</span><span></span>
+                </div>
+                <div id="cartItems"></div>
+                <div class="flex flex-wrap gap-4 mt-8">
+                    <a href="shop.html"
+                        class="flex items-center gap-2 text-sm font-bold text-gold-600 link-underline">ادامه‌ی خرید
+                        <span data-icon="chevR" data-icon-cls="w-4 h-4"></span></a>
+                    <button id="clearCart"
+                        class="mr-auto text-sm text-forest-700/60 hover:text-red-700 transition-colors">خالی‌کردن
+                        سبد</button>
+                </div>
+            </section>
+
+            <!-- ═════ خلاصه و پرداخت ═════ -->
+            <aside class="lg:sticky lg:top-40 h-fit space-y-5">
+                <div class="bg-white border border-cream-200 p-6">
+                    <h3 class="font-extrabold text-lg">خلاصه‌ی سفارش</h3>
+                    <div class="mt-5 space-y-3.5 text-sm">
+                        <div class="flex justify-between"><span class="text-forest-700/70">جمع جزء</span><span
+                                class="font-bold tabular" data-sum="sub"></span></div>
+                        <div class="flex justify-between"><span class="text-forest-700/70">هزینه‌ی ارسال</span><span
+                                class="font-bold tabular" data-sum="ship"></span></div>
+                        <div class="flex justify-between text-gold-700 hidden" data-row="off"><span>تخفیف (<span
+                                    data-sum="code"></span>)</span><span class="font-bold tabular"
+                                data-sum="off"></span></div>
+                        <div class="border-t border-cream-200 pt-3.5 flex justify-between items-baseline">
+                            <span class="font-extrabold">مبلغ نهایی</span>
+                            <span class="text-lg font-extrabold tabular text-forest-900" data-sum="total"></span>
+                        </div>
+                    </div>
+                    <!-- کد تخفیف -->
+                    <form id="promoForm"
+                        class="mt-6 flex border border-cream-300 focus-within:border-gold-500 transition-colors"
+                        novalidate>
+                        <input id="promoInput" dir="ltr" placeholder="کد تخفیف"
+                            class="flex-1 min-w-0 px-3.5 py-2.5 text-sm bg-transparent focus:outline-none text-left placeholder:text-forest-700/35">
+                        <button
+                            class="px-5 bg-forest-900 text-cream-100 text-sm font-bold hover:bg-forest-800 transition-colors">اعمال</button>
+                    </form>
+                    <p id="promoMsg" class="text-xs mt-2 hidden"></p>
+                    <p class="text-[.68rem] text-forest-700/50 mt-3">کدهای دمو: <b dir="ltr">BAHAR10</b> (٪۱۰) و <b
+                            dir="ltr">SHIPFREE</b> (ارسال رایگان)</p>
+                </div>
+
+                <!-- روش پرداخت -->
+                <div class="bg-white border border-cream-200 p-6">
+                    <h3 class="font-extrabold mb-4">روش پرداخت</h3>
+                    <div class="space-y-3" id="payMethods">
+                        <label
+                            class="flex items-center gap-3 border border-cream-300 p-4 cursor-pointer has-[:checked]:border-gold-500 transition-colors">
+                            <input type="radio" name="pay" value="online" checked class="accent-[#b39055] w-4 h-4">
+                            <span class="flex-1"><span class="block font-bold text-sm">پرداخت آنلاین</span><span
+                                    class="block text-xs text-forest-700/60 mt-1">درگاه امن زرین‌پال و
+                                    بانک‌ها</span></span>
+                            <span class="text-gold-600" data-icon="card" data-icon-cls="w-6 h-6"></span>
+                        </label>
+                        <label
+                            class="flex items-center gap-3 border border-cream-300 p-4 cursor-pointer has-[:checked]:border-gold-500 transition-colors">
+                            <input type="radio" name="pay" value="wallet" class="accent-[#b39055] w-4 h-4">
+                            <span class="flex-1"><span class="block font-bold text-sm">کیف پول بهار</span><span
+                                    class="block text-xs text-forest-700/60 mt-1">موجودی: ۰ تومان</span></span>
+                            <span class="text-gold-600" data-icon="tag" data-icon-cls="w-6 h-6"></span>
+                        </label>
+                        <label
+                            class="flex items-center gap-3 border border-cream-300 p-4 cursor-pointer has-[:checked]:border-gold-500 transition-colors">
+                            <input type="radio" name="pay" value="cod" class="accent-[#b39055] w-4 h-4">
+                            <span class="flex-1"><span class="block font-bold text-sm">پرداخت در محل (تهران)</span><span
+                                    class="block text-xs text-forest-700/60 mt-1">پس از نصب و تأیید شما</span></span>
+                            <span class="text-gold-600" data-icon="truck" data-icon-cls="w-6 h-6"></span>
+                        </label>
+                    </div>
+                    <button id="checkoutBtn"
+                        class="w-full mt-6 py-4 bg-gold-500 text-white font-extrabold hover:bg-gold-400 transition-colors">نهایی‌سازی
+                        خرید</button>
+                    <p class="text-[.68rem] text-forest-700/50 mt-3 text-center leading-6">با ثبت سفارش، شرایط گارانتی و
+                        بازگشت کالای بهار را می‌پذیرید.</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <div data-component="footer"></div>
+    <div data-component="cart-drawer"></div>
+    <div data-component="mobile-menu"></div>
+    <div data-component="search-overlay"></div>
+    <div data-component="mobile-nav"></div>
+    <div id="overlay" class="overlay"></div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/components.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/form.js"></script>
+    <script src="assets/js/cartPage.js"></script>
+    <script>App.init(CartPage);</script>
+</body>
+
+</html>

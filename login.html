@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ورود | گالری پرده بهار</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    <script src="assets/js/tailwind.config.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+
+<body class="bg-cream-100 font-sans text-forest-900 antialiased">
+    <div data-component="header"></div>
+
+    <main class="max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="grid lg:grid-cols-2 border border-cream-200 bg-white shadow-soft overflow-hidden">
+            <!-- ═══ فرم ═══ -->
+            <div class="p-8 sm:p-12 lg:p-16 order-2 lg:order-1">
+                <span class="eyebrow">خوش آمدید</span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold">ورود به حساب کاربری</h1>
+                <p class="text-sm text-forest-700/60 mt-3 leading-7">برای پیگیری سفارش‌ها، ذخیره‌ی علاقه‌مندی‌ها و خرید
+                    سریع‌تر وارد شوید.</p>
+
+                <!-- گام ۱: شماره موبایل -->
+                <form id="loginStep1" class="mt-9 space-y-5" novalidate>
+                    <div>
+                        <label class="block text-sm font-bold mb-2">شماره‌ی موبایل</label>
+                        <input id="phoneInput" type="tel" dir="ltr" placeholder="۰۹۱۲ ـ ـ ـ ـ ـ ـ ـ"
+                            data-req="شماره موبایل" data-phone
+                            class="w-full border border-cream-300 px-4 py-3.5 text-sm focus:outline-none focus:border-gold-500 text-left tabular tracking-widest">
+                        <p class="hidden text-xs text-red-700 mt-1.5" data-err></p>
+                    </div>
+                    <!-- حالت ورود با رمز -->
+                    <div id="pwdWrap" class="hidden">
+                        <label class="block text-sm font-bold mb-2">رمز عبور</label>
+                        <input type="password" dir="ltr" placeholder="••••••••"
+                            class="w-full border border-cream-300 px-4 py-3.5 text-sm focus:outline-none focus:border-gold-500 text-left">
+                    </div>
+                    <button type="submit"
+                        class="w-full py-4 bg-forest-900 text-cream-100 font-extrabold hover:bg-forest-800 transition-colors text-sm">
+                        <span id="s1Label">دریافت کد تأیید</span>
+                    </button>
+                    <button type="button" id="togglePwd"
+                        class="w-full text-xs font-bold text-gold-600 link-underline mx-auto">ورود با رمز عبور</button>
+                </form>
+
+                <!-- گام ۲: کد OTP -->
+                <form id="loginStep2" class="mt-9 space-y-6 hidden" novalidate>
+                    <p class="text-sm leading-7 text-forest-700/80">کد ۵ رقمی پیامک‌شده به <b id="phoneEcho"
+                            class="tabular" dir="ltr"></b> را وارد کنید:
+                        <button type="button" id="editPhone"
+                            class="text-gold-600 text-xs font-bold mr-2 link-underline">ویرایش شماره</button>
+                    </p>
+                    <div class="flex gap-3 justify-center" dir="ltr" id="otpBoxes">
+                        <input class="otp-box" maxlength="1" inputmode="numeric"><input class="otp-box" maxlength="1"
+                            inputmode="numeric">
+                        <input class="otp-box" maxlength="1" inputmode="numeric"><input class="otp-box" maxlength="1"
+                            inputmode="numeric">
+                        <input class="otp-box" maxlength="1" inputmode="numeric">
+                    </div>
+                    <button type="submit"
+                        class="w-full py-4 bg-forest-900 text-cream-100 font-extrabold hover:bg-forest-800 transition-colors text-sm">ورود
+                        به پیشخوان</button>
+                    <p class="text-center text-xs text-forest-700/60">ارسال مجدد کد تا <span id="resendTimer"
+                            class="font-bold text-gold-600 tabular">۰۱:۵۹</span></p>
+                </form>
+
+                <div class="flex items-center gap-4 mt-10 text-xs text-forest-700/50">
+                    <span class="flex-1 h-px bg-cream-300"></span>حساب ندارید؟<span
+                        class="flex-1 h-px bg-cream-300"></span>
+                </div>
+                <a href="register.html"
+                    class="block w-full text-center py-4 border border-gold-500 text-gold-600 font-extrabold text-sm hover:bg-gold-50 transition-colors mt-5">ساخت
+                    حساب جدید</a>
+            </div>
+
+            <!-- ═══ پنل تصویری برند ═══ -->
+            <div class="relative min-h-[18rem] lg:min-h-full order-1 lg:order-2 overflow-hidden">
+                <img src="https://picsum.photos/seed/bahar-auth1/900/1100" alt=""
+                    class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 bg-forest-950/70 flex flex-col justify-end p-8 sm:p-12">
+                    <svg viewBox="0 0 48 48" class="w-12 h-12 mb-6">
+                        <rect width="48" height="48" rx="10" fill="#f6f1e7" />
+                        <path d="M11 15c4.3 4 7.7 4 12 0s7.7-4 12 0" stroke="#0e2d23" stroke-width="2.4" fill="none"
+                            stroke-linecap="round" />
+                        <path d="M11 24c4.3 4 7.7 4 12 0s7.7-4 12 0" stroke="#b39055" stroke-width="2.4" fill="none"
+                            stroke-linecap="round" />
+                        <path d="M11 33c4.3 4 7.7 4 12 0s7.7-4 12 0" stroke="#d9bd78" stroke-width="2.4" fill="none"
+                            stroke-linecap="round" />
+                    </svg>
+                    <blockquote class="text-cream-100 text-xl sm:text-2xl font-extrabold leading-[1.7]">«هر پنجره، یک
+                        بوم است.<br>ما فقط نور را قاب می‌گیریم.»</blockquote>
+                    <p class="text-cream-100/60 text-xs mt-5 tracking-widest">گالری پرده بهار — از ۱۳۸۶</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div data-component="footer"></div>
+    <div data-component="cart-drawer"></div>
+    <div data-component="mobile-menu"></div>
+    <div data-component="search-overlay"></div>
+    <div data-component="mobile-nav"></div>
+    <div id="overlay" class="overlay"></div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/components.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script>App.init(AuthPage);</script>
+</body>
+
+</html>

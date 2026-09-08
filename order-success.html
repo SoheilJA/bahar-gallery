@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>سفارش شما ثبت شد | گالری پرده بهار</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    <script src="assets/js/tailwind.config.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+
+<body class="bg-cream-100 font-sans text-forest-900 antialiased pb-14 md:pb-0">
+    <div data-component="header"></div>
+
+    <main class="max-w-2xl mx-auto px-4 sm:px-6 py-16 text-center">
+        <div
+            class="w-24 h-24 mx-auto rounded-full border-2 border-gold-500 flex items-center justify-center text-gold-600">
+            <span data-icon="checkC" data-icon-cls="w-12 h-12"></span>
+        </div>
+        <span class="eyebrow mt-8 block">سپاس از اعتماد شما</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">سفارش شما با موفقیت ثبت شد</h1>
+        <p class="text-forest-700/70 leading-8 mt-5">کارشناسان ما ظرف حداکثر ۲ ساعت کاری برای تأیید نهایی و هماهنگی
+            اندازه‌گیری با شما تماس می‌گیرند.</p>
+
+        <div class="bg-white border border-cream-200 p-6 sm:p-8 mt-10 text-right">
+            <div class="flex flex-wrap justify-between gap-4 text-sm">
+                <div>
+                    <p class="text-forest-700/60 text-xs mb-1">شماره‌ی سفارش</p>
+                    <p class="font-extrabold tabular" id="orderNo"></p>
+                </div>
+                <div>
+                    <p class="text-forest-700/60 text-xs mb-1">مبلغ پرداخت‌شده</p>
+                    <p class="font-extrabold tabular" id="orderSum"></p>
+                </div>
+                <div>
+                    <p class="text-forest-700/60 text-xs mb-1">تاریخ ثبت</p>
+                    <p class="font-extrabold" id="orderDate"></p>
+                </div>
+            </div>
+            <!-- تایم‌لاین وضعیت -->
+            <div class="mt-8">
+                <div class="flex items-center">
+                    <span class="step-dot is-done"></span><span class="step-line is-done"></span>
+                    <span class="step-dot is-done"></span><span class="step-line"></span>
+                    <span class="step-dot"></span><span class="step-line"></span>
+                    <span class="step-dot"></span>
+                </div>
+                <div class="grid grid-cols-4 text-[.65rem] sm:text-xs mt-3 text-forest-700/60">
+                    <span class="text-right font-bold text-forest-900">ثبت سفارش</span><span class="text-center">در حال
+                        دوخت</span><span class="text-center">ارسال / نصب</span><span class="text-left">تحویل</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-4 mt-10">
+            <a href="dashboard.html"
+                class="px-8 py-4 bg-forest-900 text-cream-100 font-bold text-sm hover:bg-forest-800 transition-colors">پیگیری
+                در پیشخوان</a>
+            <a href="shop.html"
+                class="px-8 py-4 border border-gold-500 text-gold-600 font-bold text-sm hover:bg-gold-50 transition-colors">ادامه‌ی
+                خرید</a>
+        </div>
+    </main>
+
+    <div data-component="footer"></div>
+    <div data-component="cart-drawer"></div>
+    <div data-component="mobile-menu"></div>
+    <div data-component="search-overlay"></div>
+    <div data-component="mobile-nav"></div>
+    <div id="overlay" class="overlay"></div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/components.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script>
+        /* پس از ثبت موفق، سبد خالی می‌شود و خلاصه‌ی سفارش نمایش داده می‌شود */
+        document.addEventListener('DOMContentLoaded', () => {
+            App.init();
+            document.getElementById('orderNo').textContent = 'BH-' + faNum(Math.floor(100000 + Math.random() * 899999));
+            document.getElementById('orderSum').textContent = money(+(sessionStorage.getItem('bahar_last_total') || Cart.total()));
+            sessionStorage.removeItem('bahar_last_total');
+            document.getElementById('orderDate').textContent = new Date().toLocaleDateString('fa-IR');
+            Cart.clear();
+        });
+    </script>
+</body>
+
+</html>

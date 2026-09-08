@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>فروشگاه | گالری پرده بهار</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    <script src="assets/js/tailwind.config.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+
+<body class="bg-cream-100 font-sans text-forest-900 antialiased pb-14 md:pb-0">
+    <div data-component="header"></div>
+
+    <main class="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="pt-8 flex flex-wrap items-center gap-2 text-xs text-forest-700/60" aria-label="مسیر">
+            <a href="index.html" class="hover:text-gold-600">خانه</a>
+            <span class="text-gold-500" data-icon="chevL" data-icon-cls="w-3 h-3"></span>
+            <span class="text-forest-900 font-semibold">فروشگاه</span>
+        </nav>
+        <div class="pt-6 pb-10">
+            <span class="eyebrow">مجموعه‌ی کامل</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold">همه‌ی محصولات</h1>
+            <div class="ornament ornament--start"></div>
+        </div>
+
+        <div
+            class="flex lg:hidden items-center justify-between gap-3 sticky top-[7.4rem] z-30 bg-cream-100 py-3 -mx-4 px-4 border-b border-cream-200">
+            <button data-open="filters"
+                class="flex items-center gap-2 px-5 py-2.5 bg-forest-900 text-cream-100 text-sm font-bold">
+                <span data-icon="filter" data-icon-cls="w-4 h-4"></span>فیلترها
+            </button>
+            <select id="sortMobile"
+                class="border border-cream-300 bg-white py-2.5 px-3 text-sm focus:outline-none focus:border-gold-500">
+                <option value="new">جدیدترین</option>
+                <option value="cheap">ارزان‌ترین</option>
+                <option value="exp">گران‌ترین</option>
+                <option value="sold">پرفروش‌ترین</option>
+            </select>
+        </div>
+
+        <div class="grid lg:grid-cols-[17rem_1fr] gap-10 mt-6 lg:mt-8 pb-4">
+            <!-- ═════ سایدبار فیلتر (دسکتاپ) ═════ -->
+            <aside class="hidden lg:block">
+                <div id="desktopFilters" class="sticky top-40 space-y-9"></div>
+            </aside>
+
+            <!-- ═════ نتایج ═════ -->
+            <div>
+                <!-- toolbar -->
+                <div class="hidden lg:flex items-center justify-between gap-4 border-b border-cream-300 pb-5">
+                    <p id="resultCount" class="text-sm text-forest-700/70"></p>
+                    <div class="flex items-center gap-5">
+                        <div class="flex gap-1.5" role="group" aria-label="نوع نمایش">
+                            <button id="viewGrid"
+                                class="w-9 h-9 border border-forest-900 text-forest-900 flex items-center justify-center"
+                                aria-label="نمایش شبکه‌ای"><span data-icon="grid"
+                                    data-icon-cls="w-4 h-4"></span></button>
+                            <button id="viewList"
+                                class="w-9 h-9 border border-cream-300 text-forest-700/50 flex items-center justify-center"
+                                aria-label="نمایش فهرستی"><span data-icon="menu"
+                                    data-icon-cls="w-4 h-4"></span></button>
+                        </div>
+                        <select id="sortDesktop"
+                            class="border border-cream-300 bg-white py-2.5 px-3 text-sm focus:outline-none focus:border-gold-500">
+                            <option value="new">جدیدترین</option>
+                            <option value="cheap">ارزان‌ترین</option>
+                            <option value="exp">گران‌ترین</option>
+                            <option value="sold">پرفروش‌ترین</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- chips فیلترهای فعال -->
+                <div id="activeChips" class="flex flex-wrap gap-2 mt-5 empty:mt-0"></div>
+                <!-- گرید محصول -->
+                <div id="productGrid" class="mt-6"></div>
+                <!-- خالی -->
+                <div id="emptyState" class="hidden text-center py-24">
+                    <div
+                        class="w-20 h-20 mx-auto rounded-full border-2 border-cream-300 flex items-center justify-center text-forest-700/30">
+                        <span data-icon="search" data-icon-cls="w-9 h-9"></span></div>
+                    <p class="mt-6 font-extrabold text-lg">چیزی با این فیلترها پیدا نشد</p>
+                    <p class="text-sm text-forest-700/60 mt-2">محدوده‌ی قیمت را بازتر کنید یا فیلترها را پاک کنید.</p>
+                    <button id="clearAllEmpty"
+                        class="mt-6 px-7 py-3 border border-gold-500 text-gold-600 font-bold text-sm hover:bg-gold-50 transition-colors">پاک‌کردن
+                        همه‌ی فیلترها</button>
+                </div>
+                <div class="text-center mt-10">
+                    <button id="loadMore"
+                        class="hidden px-10 py-4 border border-forest-900 font-bold text-sm hover:bg-forest-900 hover:text-cream-100 transition-colors">نمایش
+                        محصولات بیشتر</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- دراور فیلتر موبایل -->
+    <aside id="filterDrawer"
+        class="drawer drawer-right fixed top-0 bottom-0 right-0 w-[20rem] max-w-[88vw] bg-white z-[80] flex flex-col"
+        dir="rtl">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-cream-200">
+            <h3 class="font-extrabold flex items-center gap-2"><span data-icon="filter"
+                    data-icon-cls="w-5 h-5 text-gold-600"></span>فیلترها</h3>
+            <button data-close class="p-2 text-forest-700 hover:text-gold-600" aria-label="بستن"><span data-icon="x"
+                    data-icon-cls="w-5 h-5"></span></button>
+        </div>
+        <div id="mobileFilters" class="flex-1 overflow-y-auto p-5 space-y-9"></div>
+        <div class="p-5 border-t border-cream-200 flex gap-3">
+            <button id="clearAllM" class="flex-1 py-3 border border-cream-300 font-bold text-sm">پاک‌کردن</button>
+            <button data-close class="flex-1 py-3 bg-forest-900 text-cream-100 font-bold text-sm">اعمال</button>
+        </div>
+    </aside>
+
+    <div data-component="footer"></div>
+    <div data-component="cart-drawer"></div>
+    <div data-component="mobile-menu"></div>
+    <div data-component="search-overlay"></div>
+    <div data-component="mobile-nav"></div>
+    <div id="overlay" class="overlay"></div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/components.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/carousel.js"></script>
+    <script src="assets/js/form.js"></script>
+    <script src="assets/js/filters.js"></script>
+    <script>App.init(ShopPage);</script>
+</body>
+
+</html>

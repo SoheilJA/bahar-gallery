@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>گالری پرده بهار | پرده‌های لوکس، دوختِ اختصاصی</title>
+    <meta name="description"
+        content="گالری پرده بهار؛ فروش و مشاوره‌ی تخصصی پرده‌های توری، پارچه‌ای، زبرا، فانتزی و برقی با دوخت اختصاصی و نصب حرفه‌ای.">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    <script src="assets/js/tailwind.config.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+
+<body class="bg-cream-100 font-sans text-forest-900 antialiased pb-14 md:pb-0">
+    <div data-component="header"></div>
+
+    <main>
+        <!-- ═══════════ هیرو ═══════════ -->
+        <section class="relative h-[78vh] min-h-[30rem] overflow-hidden">
+            <div id="heroTrack" class="absolute inset-0"></div>
+            <!-- ناوبری اسلایدر -->
+            <div id="heroDots" class="absolute bottom-8 inset-x-0 z-10 flex justify-center gap-2.5" dir="rtl"></div>
+            <span
+                class="absolute bottom-8 right-6 sm:right-10 z-10 text-cream-100/50 text-xs tabular tracking-widest hidden sm:block">۰۱
+                / ۰۳</span>
+        </section>
+
+        <!-- ═══════════ دسته‌بندی‌ها ═══════════ -->
+        <section class="max-w-site mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24">
+            <div class="text-center max-w-xl mx-auto reveal">
+                <span class="eyebrow">دنیای پرده‌ی بهار</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold">از تورِ حریر تا موتورِ برقی</h2>
+                <div class="ornament"></div>
+            </div>
+            <!-- grid با auto-fit: با تغییر تعداد دسته‌ها، چیدمان خودش تنظیم می‌شود -->
+            <div id="catGrid" class="mt-12 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6"
+                style="grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))"></div>
+        </section>
+
+        <!-- ═══════════ کاروسل ۱: جدیدترین ═══════════ -->
+        <section class="max-w-site mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24" data-carousel>
+            <div class="flex items-end justify-between gap-6 reveal">
+                <div>
+                    <span class="eyebrow">تازه رسیدها</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">جدیدترین محصولات</h2>
+                </div>
+                <div class="hidden sm:flex gap-2 pb-1">
+                    <button data-carousel-prev
+                        class="w-11 h-11 border border-forest-900 text-forest-900 flex items-center justify-center hover:bg-forest-900 hover:text-cream-100 transition-colors"
+                        aria-label="قبلی"></button>
+                    <button data-carousel-next
+                        class="w-11 h-11 border border-forest-900 text-forest-900 flex items-center justify-center hover:bg-forest-900 hover:text-cream-100 transition-colors"
+                        aria-label="بعدی"></button>
+                </div>
+            </div>
+            <div data-carousel-track class="no-scrollbar mt-8 flex gap-4 sm:gap-6 overflow-x-auto pb-4"
+                style="scroll-snap-type:x mandatory">
+                <!-- کارت‌ها با JS تزریق می‌شوند؛ هر کارت: snap-start + عرض ثابت -->
+            </div>
+            <div class="text-center sm:hidden mt-4"><a href="shop.html"
+                    class="text-sm font-bold text-gold-600 link-underline">مشاهده‌ی همه‌ی محصولات</a></div>
+        </section>
+
+        <!-- ═══════════ کاروسل ۲: پیشنهاد ویژه + تایمر ═══════════ -->
+        <section class="bg-forest-900 mt-20 sm:mt-24 py-16 sm:py-20">
+            <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8" data-carousel>
+                <div class="flex flex-wrap items-end justify-between gap-6">
+                    <div class="reveal">
+                        <span class="eyebrow !text-gold-400">فرصت محدود</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-cream-100">پیشنهاد ویژه‌ی این هفته</h2>
+                    </div>
+                    <!-- شمارش معکوس -->
+                    <div class="flex items-center gap-3 text-cream-100" data-countdown>
+                        <div class="text-center bg-forest-800 min-w-[3.6rem] px-2 py-2.5 border-b-2 border-gold-500">
+                            <span data-cd="d" class="block text-xl font-extrabold tabular">۰۰</span><span
+                                class="text-[.6rem] text-cream-100/50">روز</span></div>
+                        <div class="text-center bg-forest-800 min-w-[3.6rem] px-2 py-2.5 border-b-2 border-gold-500">
+                            <span data-cd="h" class="block text-xl font-extrabold tabular">۰۰</span><span
+                                class="text-[.6rem] text-cream-100/50">ساعت</span></div>
+                        <div class="text-center bg-forest-800 min-w-[3.6rem] px-2 py-2.5 border-b-2 border-gold-500">
+                            <span data-cd="m" class="block text-xl font-extrabold tabular">۰۰</span><span
+                                class="text-[.6rem] text-cream-100/50">دقیقه</span></div>
+                        <div class="text-center bg-forest-800 min-w-[3.6rem] px-2 py-2.5 border-b-2 border-gold-500">
+                            <span data-cd="s" class="block text-xl font-extrabold tabular">۰۰</span><span
+                                class="text-[.6rem] text-cream-100/50">ثانیه</span></div>
+                    </div>
+                    <div class="hidden sm:flex gap-2">
+                        <button data-carousel-prev
+                            class="w-11 h-11 border border-cream-100/30 text-cream-100 flex items-center justify-center hover:border-gold-500 hover:text-gold-400 transition-colors"
+                            aria-label="قبلی"></button>
+                        <button data-carousel-next
+                            class="w-11 h-11 border border-cream-100/30 text-cream-100 flex items-center justify-center hover:border-gold-500 hover:text-gold-400 transition-colors"
+                            aria-label="بعدی"></button>
+                    </div>
+                </div>
+                <div id="carDeal" data-carousel-track
+                    class="no-scrollbar mt-8 flex gap-4 sm:gap-6 overflow-x-auto pb-4"></div>
+            </div>
+        </section>
+
+        <!-- ═══════════ کاروسل ۳: پرفروش‌ترین ═══════════ -->
+        <section class="max-w-site mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24" data-carousel>
+            <div class="flex items-end justify-between gap-6 reveal">
+                <div>
+                    <span class="eyebrow">انتخاب هزاران خانه</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">پرفروش‌ترین‌ها</h2>
+                </div>
+                <div class="hidden sm:flex gap-2 pb-1">
+                    <button data-carousel-prev
+                        class="w-11 h-11 border border-forest-900 text-forest-900 flex items-center justify-center hover:bg-forest-900 hover:text-cream-100 transition-colors"
+                        aria-label="قبلی"></button>
+                    <button data-carousel-next
+                        class="w-11 h-11 border border-forest-900 text-forest-900 flex items-center justify-center hover:bg-forest-900 hover:text-cream-100 transition-colors"
+                        aria-label="بعدی"></button>
+                </div>
+            </div>
+            <div id="carBest" data-carousel-track class="no-scrollbar mt-8 flex gap-4 sm:gap-6 overflow-x-auto pb-4">
+            </div>
+        </section>
+
+        <!-- ═══════════ چرا گالری بهار؟ (چیدمان تحریریه‌ای) ═══════════ -->
+        <section class="max-w-site mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24">
+            <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+                <div class="relative reveal">
+                    <img src="https://picsum.photos/seed/bahar-atelier/800/1000" alt="کارگاه دوخت گالری بهار"
+                        loading="lazy" class="w-full aspect-[4/5] object-cover">
+                    <div
+                        class="absolute -bottom-5 -left-3 sm:-left-6 bg-white border border-cream-200 shadow-soft px-7 py-5">
+                        <p class="text-3xl font-extrabold text-gold-600 tabular">۱۷</p>
+                        <p class="text-xs text-forest-700/70 mt-1">سال دوختِ اختصاصی</p>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <span class="eyebrow">چرا گالری پرده بهار؟</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold leading-snug mb-4">پرده برای ما کالا نیست؛<br>معماریِ
+                        نور خانه‌ی شماست.</h2>
+                    <div class="space-y-0 divide-y divide-cream-200 border-y border-cream-200">
+                        <div class="py-6 flex gap-5">
+                            <span class="text-gold-600 shrink-0 mt-1" data-icon="ruler2" data-icon-cls="w-6 h-6"></span>
+                            <div>
+                                <h3 class="font-extrabold">دوخت به اندازه‌ی پنجره‌ی شما</h3>
+                                <p class="text-sm text-forest-700/70 leading-7 mt-1.5">هیچ برشِ استوکی‌ای وجود ندارد؛ هر
+                                    پرده پس از اندازه‌گیری دقیق، در کارگاه خودمان دوخته و پرداخت می‌شود.</p>
+                            </div>
+                        </div>
+                        <div class="py-6 flex gap-5">
+                            <span class="text-gold-600 shrink-0 mt-1" data-icon="shield" data-icon-cls="w-6 h-6"></span>
+                            <div>
+                                <h3 class="font-extrabold">ضمانت دو ساله‌ی دوخت و رنگ</h3>
+                                <p class="text-sm text-forest-700/70 leading-7 mt-1.5">اگر بعد از شست‌وشو جمع‌شدگی یا
+                                    رنگ‌پریدگی دیدید، هزینه با ماست. بدون سؤال، بدون بروکراسی.</p>
+                            </div>
+                        </div>
+                        <div class="py-6 flex gap-5">
+                            <span class="text-gold-600 shrink-0 mt-1" data-icon="chat" data-icon-cls="w-6 h-6"></span>
+                            <div>
+                                <h3 class="font-extrabold">مشاوره‌ی دکوراتیور، رایگان</h3>
+                                <p class="text-sm text-forest-700/70 leading-7 mt-1.5">حضوری در گالری یا آنلاین با عکس
+                                    فضا؛ قبل از خرید بدانید چه چیزی به خانه‌ی شما می‌آید.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ نوار نمادهای اعتماد ═══════════ -->
+        <section class="mt-20 sm:mt-24 border-y border-cream-300 bg-cream-50">
+            <div
+                class="max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-wrap justify-center sm:justify-between items-center gap-x-10 gap-y-5 text-sm text-forest-800">
+                <span class="flex items-center gap-2.5"><span class="text-gold-600" data-icon="truck"
+                        data-icon-cls="w-5 h-5"></span>ارسال به سراسر ایران</span>
+                <span class="hidden sm:block w-px h-5 bg-cream-300"></span>
+                <span class="flex items-center gap-2.5"><span class="text-gold-600" data-icon="ruler"
+                        data-icon-cls="w-5 h-5"></span>اندازه‌گیری رایگان در تهران</span>
+                <span class="hidden sm:block w-px h-5 bg-cream-300"></span>
+                <span class="flex items-center gap-2.5"><span class="text-gold-600" data-icon="pkg"
+                        data-icon-cls="w-5 h-5"></span>نصب تخصصی در محل</span>
+                <span class="hidden sm:block w-px h-5 bg-cream-300"></span>
+                <span class="flex items-center gap-2.5"><span class="text-gold-600" data-icon="award"
+                        data-icon-cls="w-5 h-5"></span>فاکتور رسمی و گارانتی</span>
+            </div>
+        </section>
+
+        <!-- ═══════════ داستان برند ═══════════ -->
+        <section class="max-w-site mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24">
+            <div class="grid lg:grid-cols-5 gap-10 lg:gap-14 items-center">
+                <div class="lg:col-span-3 reveal">
+                    <p class="text-[6rem] sm:text-[8rem] font-extrabold leading-none text-transparent select-none"
+                        style="-webkit-text-stroke:1.5px var(--gold)">۱۳۸۶</p>
+                    <span class="eyebrow">داستان برند</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold leading-snug mt-1">از یک چرخ خیاطی<br>در بازار بزرگ
+                        تهران</h2>
+                    <p class="text-forest-700/80 leading-8 mt-6 max-w-xl">
+                        بهار با یک چرخ خیاطی و مشتری‌هایی که اسم‌شان را هنوز یادمان است شروع شد. امروز، در کارگاه ۶۰۰
+                        متری‌مان در شمال تهران، سی‌ونفر دوختکار و طراح، روزی صدها متر پارچه را به خانه‌های شما
+                        می‌فرستند. چیزی که عوض نشده، وسواسِ همان روزهای اول است: هر بخیه، سر جای خودش.
+                    </p>
+                    <a href="about.html"
+                        class="inline-flex items-center gap-2 mt-8 font-bold text-gold-600 link-underline">بقیه‌ی داستان
+                        را بخوانید <span data-icon="chevL" data-icon-cls="w-4 h-4"></span></a>
+                </div>
+                <div class="lg:col-span-2 reveal">
+                    <img src="https://picsum.photos/seed/bahar-story/700/880" alt="کارگاه پرده بهار" loading="lazy"
+                        class="w-full aspect-[5/6] object-cover">
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ نظرات مشتریان ═══════════ -->
+        <section class="mt-20 sm:mt-24 bg-cream-50 border-y border-cream-300 py-16 sm:py-20">
+            <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-xl mx-auto reveal">
+                    <span class="eyebrow">تجربه‌ی مشتریان</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold">آنچه خانه‌ها می‌گویند</h2>
+                    <div class="ornament"></div>
+                </div>
+                <div class="relative mt-12 reveal">
+                    <div id="testiBox" class="transition-opacity duration-500"></div>
+                    <div class="flex justify-center gap-3 mt-9">
+                        <button data-testi-prev
+                            class="w-11 h-11 border border-forest-900 text-forest-900 flex items-center justify-center hover:bg-forest-900 hover:text-cream-100 transition-colors"
+                            aria-label="نظر قبلی"></button>
+                        <button data-testi-next
+                            class="w-11 h-11 border border-forest-900 text-forest-900 flex items-center justify-center hover:bg-forest-900 hover:text-cream-100 transition-colors"
+                            aria-label="نظر بعدی"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ نمونه‌کارها / اینستاگرام ═══════════ -->
+        <section class="max-w-site mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24">
+            <div class="flex flex-wrap items-end justify-between gap-4 reveal">
+                <div>
+                    <span class="eyebrow">پروژه‌های اجرا شده</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">خانه‌هایی که بهار نصب کرد</h2>
+                </div>
+                <a href="#"
+                    class="flex items-center gap-2 text-sm font-bold text-gold-600 link-underline">@bahar.curtain <span
+                        data-icon="insta" data-icon-cls="w-4 h-4"></span></a>
+            </div>
+            <div id="instaGrid" class="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4"></div>
+        </section>
+
+        <!-- ═══════════ بلاگ ═══════════ -->
+        <section class="max-w-site mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24">
+            <div class="flex flex-wrap items-end justify-between gap-4 reveal">
+                <div>
+                    <span class="eyebrow">مجله‌ی بهار</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">پیش از پرده، کمی دانستن</h2>
+                </div>
+                <a href="blog.html" class="text-sm font-bold text-gold-600 link-underline">همه‌ی مقالات</a>
+            </div>
+            <div id="homeBlog" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- ═══════════ خبرنامه ═══════════ -->
+        <section class="max-w-site mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24">
+            <div class="bg-forest-950 py-14 sm:py-16 px-6 sm:px-12 relative overflow-hidden reveal">
+                <svg class="absolute -left-10 -bottom-14 w-56 h-56 text-forest-900" viewBox="0 0 48 48"
+                    fill="currentColor">
+                    <rect width="48" height="48" rx="10" />
+                </svg>
+                <div class="relative max-w-xl mx-auto text-center">
+                    <span class="eyebrow !text-gold-400">۱۰٪ تخفیف اولین خرید</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-cream-100">به خانواده‌ی بهار بپیوندید</h2>
+                    <p class="text-cream-100/70 text-sm leading-7 mt-4">ایمیلتان را بگذارید تا کد تخفیف اولین خرید و
+                        راهنمای انتخاب پرده (PDF) را بفرستیم. اسپم نمی‌فرستیم؛ قول.</p>
+                    <form data-newsletter
+                        class="mt-7 flex max-w-md mx-auto border border-cream-100/20 focus-within:border-gold-500 transition-colors"
+                        novalidate>
+                        <input type="email" required placeholder="you@email.com" dir="ltr"
+                            class="flex-1 min-w-0 bg-transparent px-4 py-3.5 text-sm text-cream-100 placeholder:text-cream-100/35 focus:outline-none text-left">
+                        <button type="submit"
+                            class="px-6 bg-gold-500 text-white font-bold text-sm hover:bg-gold-400 transition-colors">عضویت</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div data-component="footer"></div>
+    <div data-component="cart-drawer"></div>
+    <div data-component="mobile-menu"></div>
+    <div data-component="search-overlay"></div>
+    <div data-component="mobile-nav"></div>
+    <div id="overlay" class="overlay"></div>
+
+    <!-- دکمه شناور مشاوره -->
+    <a href="contact.html"
+        class="fixed bottom-20 md:bottom-6 left-4 md:left-6 z-40 w-13 h-13 w-14 h-14 bg-forest-900 text-gold-400 rounded-full shadow-soft flex items-center justify-center hover:bg-gold-500 hover:text-white transition-colors"
+        aria-label="مشاوره سریع">
+        <span data-icon="whatsapp" data-icon-cls="w-6 h-6"></span>
+    </a>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/components.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/carousel.js"></script>
+    <script src="assets/js/countdown.js"></script>
+    <script src="assets/js/form.js"></script>
+    <script src="assets/js/home.js"></script>
+    <script>App.init(Home);</script>
+</body>
+
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>جزئیات محصول | گالری پرده بهار</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    <script src="assets/js/tailwind.config.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+
+<body class="bg-cream-100 font-sans text-forest-900 antialiased pb-14 md:pb-0">
+    <div data-component="header"></div>
+
+    <main class="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
+        <nav id="crumb" class="pt-8 flex flex-wrap items-center gap-2 text-xs text-forest-700/60" aria-label="مسیر">
+        </nav>
+
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 mt-8">
+            <!-- ═════ گالری ═════ -->
+            <div>
+                <div class="relative bg-white border border-cream-200 overflow-hidden group cursor-zoom-in"
+                    id="galleryMain">
+                    <img id="mainImg" src="" alt="" class="w-full aspect-square object-cover">
+                    <button id="zoomBtn"
+                        class="absolute bottom-4 right-4 bg-white/90 px-4 py-2 text-xs font-bold flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity"
+                        aria-label="بزرگ‌نمایی">
+                        <span data-icon="eye" data-icon-cls="w-4 h-4"></span>نمایش بزرگ
+                    </button>
+                </div>
+                <div id="thumbs" class="flex gap-3 mt-4 overflow-x-auto no-scrollbar"></div>
+            </div>
+
+            <!-- ═════ اطلاعات ═════ -->
+            <div class="lg:pt-4">
+                <p id="pCat" class="text-xs font-bold tracking-widest text-gold-600"></p>
+                <h1 id="pTitle" class="text-2xl sm:text-3xl font-extrabold leading-snug mt-2"></h1>
+                <div class="flex items-center gap-3 mt-3">
+                    <span id="pStars" class="flex items-center gap-1 text-gold-500"></span>
+                    <span id="pRating" class="text-xs text-forest-700/60 tabular"></span>
+                    <span class="text-xs text-forest-700/40">|</span>
+                    <span id="pSold" class="text-xs text-forest-700/60 tabular"></span>
+                </div>
+                <div class="flex items-baseline gap-3 mt-6 flex-wrap">
+                    <span id="pPrice" class="text-3xl font-extrabold tabular"></span>
+                    <del id="pOld" class="hidden text-forest-700/40 tabular"></del>
+                    <span id="pOff" class="hidden badge badge--gold !text-xs"></span>
+                </div>
+                <p id="pDesc" class="text-forest-700/80 leading-8 mt-6 text-[.95rem]"></p>
+
+                <div class="border-t border-cream-300 mt-8 pt-8 space-y-7">
+                    <!-- رنگ -->
+                    <div>
+                        <p class="text-sm font-extrabold mb-3">رنگ <span id="colorName"
+                                class="font-normal text-forest-700/60 text-xs"></span></p>
+                        <div id="pColors" class="flex flex-wrap gap-3"></div>
+                    </div>
+                    <!-- سایز -->
+                    <div>
+                        <p class="text-sm font-extrabold mb-3">سایز / متراژ</p>
+                        <div id="pSizes" class="flex flex-wrap gap-2.5"></div>
+                    </div>
+                    <!-- جنس -->
+                    <div>
+                        <p class="text-sm font-extrabold mb-3">جنس پارچه</p>
+                        <div id="pMats" class="flex flex-wrap gap-2.5"></div>
+                    </div>
+                    <!-- تعداد + افزودن -->
+                    <div class="flex flex-wrap items-stretch gap-4">
+                        <div class="flex items-center border border-cream-300 bg-white h-[3.4rem]">
+                            <button id="qtyPlus"
+                                class="w-11 h-full flex items-center justify-center text-forest-800 hover:text-gold-600"
+                                aria-label="افزایش"><span data-icon="plus" data-icon-cls="w-4 h-4"></span></button>
+                            <span id="qty" class="w-12 text-center font-extrabold tabular">۱</span>
+                            <button id="qtyMinus"
+                                class="w-11 h-full flex items-center justify-center text-forest-800 hover:text-gold-600"
+                                aria-label="کاهش"><span data-icon="minus" data-icon-cls="w-4 h-4"></span></button>
+                        </div>
+                        <button id="addBtn"
+                            class="flex-1 min-w-[12rem] h-[3.4rem] bg-forest-900 text-cream-100 font-extrabold hover:bg-forest-800 transition-colors flex items-center justify-center gap-2.5">
+                            <span data-icon="bag" data-icon-cls="w-5 h-5 text-gold-400"></span>افزودن به سبد خرید
+                        </button>
+                        <button id="favBtn"
+                            class="w-[3.4rem] border border-cream-300 bg-white flex items-center justify-center text-forest-700 hover:text-red-700 hover:border-red-300 transition-colors"
+                            aria-label="افزودن به علاقه‌مندی‌ها">
+                            <span data-icon="heart" data-icon-cls="w-5 h-5"></span>
+                        </button>
+                    </div>
+                    <!-- اطمینان -->
+                    <div class="grid grid-cols-3 gap-3 text-center text-[.7rem] text-forest-700/70 pt-2">
+                        <div class="border-t-2 border-cream-300 pt-3"><span
+                                class="block text-gold-600 mb-1.5 flex justify-center" data-icon="truck"
+                                data-icon-cls="w-5 h-5"></span>ارسال ۳ روز کاری</div>
+                        <div class="border-t-2 border-cream-300 pt-3"><span
+                                class="block text-gold-600 mb-1.5 flex justify-center" data-icon="shield"
+                                data-icon-cls="w-5 h-5"></span>ضمانت ۲ ساله</div>
+                        <div class="border-t-2 border-cream-300 pt-3"><span
+                                class="block text-gold-600 mb-1.5 flex justify-center" data-icon="ruler"
+                                data-icon-cls="w-5 h-5"></span>اندازه‌ی اختصاصی</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═════ تب‌ها ═════ -->
+        <section class="mt-16 sm:mt-20">
+            <div class="border-b border-cream-300 flex gap-8 overflow-x-auto no-scrollbar" role="tablist">
+                <button role="tab" data-tab="desc"
+                    class="tab-btn font-extrabold text-sm py-4 border-b-2 border-forest-900">توضیحات کامل</button>
+                <button role="tab" data-tab="specs"
+                    class="tab-btn font-extrabold text-sm py-4 border-b-2 border-transparent text-forest-700/50">مشخصات
+                    فنی</button>
+                <button role="tab" data-tab="reviews"
+                    class="tab-btn font-extrabold text-sm py-4 border-b-2 border-transparent text-forest-700/50">نظرات
+                    کاربران <span id="revCount" class="text-xs font-bold tabular"></span></button>
+            </div>
+            <div id="tab-desc" class="tab-panel py-10 leading-9 text-forest-800/90 max-w-3xl"></div>
+            <div id="tab-specs" class="tab-panel hidden py-10">
+                <table class="w-full max-w-2xl text-sm">
+                    <tbody id="specRows" class="divide-y divide-cream-200"></tbody>
+                </table>
+            </div>
+            <div id="tab-reviews" class="tab-panel hidden py-10">
+                <div class="grid lg:grid-cols-[1fr_20rem] gap-10">
+                    <div id="revList" class="space-y-0 divide-y divide-cream-200 border-y border-cream-200"></div>
+                    <!-- فرم ثبت نظر -->
+                    <form id="revForm" class="bg-white border border-cream-200 p-6 h-fit lg:sticky lg:top-40"
+                        novalidate>
+                        <h4 class="font-extrabold">دیدگاه شما</h4>
+                        <div class="flex gap-1 mt-3 text-gold-500" id="revStars">
+                            ${''/* ستاره‌ها با JS */}
+                        </div>
+                        <textarea required rows="3" placeholder="تجربه‌ی خود را بنویسید…"
+                            class="w-full mt-4 border border-cream-300 p-3 text-sm focus:outline-none focus:border-gold-500 resize-none"
+                            data-req="دیدگاه"></textarea>
+                        <p class="hidden text-xs text-red-700 mt-1" data-err></p>
+                        <button
+                            class="w-full mt-4 py-3 bg-forest-900 text-cream-100 font-bold text-sm hover:bg-forest-800 transition-colors">ثبت
+                            دیدگاه</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═════ محصولات مشابه ═════ -->
+        <section class="mt-8 pb-4" data-carousel>
+            <div class="flex items-end justify-between gap-6">
+                <div>
+                    <span class="eyebrow">در همان حس‌وحال</span>
+                    <h2 class="text-2xl font-extrabold">شاید این‌ها را هم بپسندید</h2>
+                </div>
+                <div class="flex gap-2">
+                    <button data-carousel-prev
+                        class="w-11 h-11 border border-forest-900 text-forest-900 flex items-center justify-center hover:bg-forest-900 hover:text-cream-100 transition-colors"
+                        aria-label="قبلی"></button>
+                    <button data-carousel-next
+                        class="w-11 h-11 border border-forest-900 text-forest-900 flex items-center justify-center hover:bg-forest-900 hover:text-cream-100 transition-colors"
+                        aria-label="بعدی"></button>
+                </div>
+            </div>
+            <div id="relTrack" data-carousel-track class="no-scrollbar mt-8 flex gap-4 sm:gap-6 overflow-x-auto pb-4">
+            </div>
+        </section>
+    </main>
+
+    <!-- لایت‌باکس -->
+    <div id="lightbox" class="lightbox" dir="rtl">
+        <button id="lbClose" class="absolute top-5 left-5 text-cream-100/70 hover:text-gold-400 p-2"
+            aria-label="بستن"><span data-icon="x" data-icon-cls="w-7 h-7"></span></button>
+        <img id="lbImg" src="" alt="" class="max-w-[88vw] max-h-[86vh] object-contain">
+        <div class="absolute bottom-6 inset-x-0 flex justify-center gap-3">
+            <button id="lbPrev"
+                class="w-11 h-11 bg-white/10 text-cream-100 hover:bg-gold-500 flex items-center justify-center"
+                aria-label="قبلی"><span data-icon="chevR" data-icon-cls="w-5 h-5"></span></button>
+            <button id="lbNext"
+                class="w-11 h-11 bg-white/10 text-cream-100 hover:bg-gold-500 flex items-center justify-center"
+                aria-label="بعدی"><span data-icon="chevL" data-icon-cls="w-5 h-5"></span></button>
+        </div>
+    </div>
+
+    <div data-component="footer"></div>
+    <div data-component="cart-drawer"></div>
+    <div data-component="mobile-menu"></div>
+    <div data-component="search-overlay"></div>
+    <div data-component="mobile-nav"></div>
+    <div id="overlay" class="overlay"></div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/components.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/carousel.js"></script>
+    <script src="assets/js/form.js"></script>
+    <script src="assets/js/product.js"></script>
+    <script>App.init(ProductPage);</script>
+</body>
+
+</html>
